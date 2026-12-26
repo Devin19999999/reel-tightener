@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reel-tightener"
+version = "0.1.0"
+description = "Cut pauses and filler words, add word-by-word captions and export a vertical reel"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+authors = [{ name = "Devin Happel" }]
+dependencies = ["faster-whisper>=1.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+reel-tightener = "reel_tightener:main"
+
+[tool.setuptools]
+py-modules = ["reel_tightener"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
